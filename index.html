@@ -750,7 +750,7 @@ function parseStayText(rawText){
   const out=[];
   for(let k=0;k<marks.length;k++){
     const body=text.slice(marks[k].i,k+1<marks.length?marks[k+1].i:text.length);
-    const roomRe=/(\d{3})\s*-\s*RM\w+/g;const idxs=[];let r;
+    const roomRe=/(\d{3})\s*-\s*RM\s*\w+/g;const idxs=[];let r;
     while((r=roomRe.exec(body))!==null)idxs.push({num:r[1],e:r.index+r[0].length,i:r.index});
     const rooms=[],seen=new Set();
     for(let j=0;j<idxs.length;j++){
