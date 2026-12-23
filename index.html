@@ -1834,10 +1834,11 @@ function shiftBtn(w, s, d, cls) {
     else { k = 'off'; html = 'OFF'; }
   } else if (c && c.s && c.e) {
     k = 'on';
-    const diff = c.pos && c.pos !== s.pos;
+    const pos = c.pos || s.pos;
+    const tag = AREA_TAG[pos] || pos;
     const sub = cls === 'hz-cell'
-      ? (diff ? `<span class="hz-h area">${AREA_TAG[c.pos] || c.pos}</span>` : `<span class="hz-h">${r1(hrs(c))} h</span>`)
-      : (diff ? `<small class="area">${AREA_TAG[c.pos] || c.pos}</small>` : `<small>${r1(hrs(c))} h</small>`);
+      ? `<span class="hz-h area">${tag}</span><span class="hz-h">${r1(hrs(c))} h</span>`
+      : `<small class="area">${tag}</small><small>${r1(hrs(c))} h</small>`;
     html = `${fmt12(c.s)}–${fmt12(c.e)}${sub}`;
   }
   return `<button class="${cls} ${k}" onclick="hzOpenCell('${s.id}',${d})">${html}</button>`;
@@ -2209,10 +2210,10 @@ window.hzImage = async function () {
           if (c.req) { x.fillStyle = '#c77b08'; x.font = `800 13px ${FONT}`; x.fillText('R - OFF', cxx + dayW / 2, gy + rowH / 2); }
           else { x.fillStyle = '#94a3b8'; x.font = `800 13px ${FONT}`; x.fillText('OFF', cxx + dayW / 2, gy + rowH / 2); }
         } else if (c && c.s && c.e) {
-          const diff = c.pos && c.pos !== s.pos;
+          const pos = c.pos || s.pos;
           x.fillStyle = '#0f1923'; x.font = `700 13px ${FONT}`;
-          x.fillText(fmt12(c.s) + '–' + fmt12(c.e), cxx + dayW / 2, gy + rowH / 2 + (diff ? -6 : 0));
-          if (diff) { x.fillStyle = '#6d28d9'; x.font = `700 10px ${FONT}`; x.fillText(AREA_TAG[c.pos] || c.pos, cxx + dayW / 2, gy + rowH / 2 + 10); }
+          x.fillText(fmt12(c.s) + '–' + fmt12(c.e), cxx + dayW / 2, gy + rowH / 2 - 6);
+          x.fillStyle = '#6d28d9'; x.font = `700 10px ${FONT}`; x.fillText(AREA_TAG[pos] || pos, cxx + dayW / 2, gy + rowH / 2 + 10);
         }
       });
       gy += rowH;
