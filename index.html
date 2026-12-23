@@ -770,7 +770,7 @@ function parseStayText(rawText){
 function parsePdfText(rawText){
   if(/Housekeeping Assignment Sheet|POINTS ALLOTTED/i.test(rawText))return parseStayText(rawText);
   const text=rawText.replace(/[\r\n]+/g,' ').replace(/\s+/g,' ').trim();
-  const headerRe=/For Schedule HK and Board \S+ and Attendant ([^(]+?)\s*\((\w+)\)(?:\s+Page\s+\d+\s+of\s+\d+)?(?=\s+For All Wings|\s+Ordered|\s+Room)/gi;
+  const headerRe=/For Schedule HK and Board \S+ and Attendant ([^(]+?)\s*\((\w+)\)(?:\s+Page\s+\d+\s+of\s+\d+)?(?=\s+For All Wings|\s+Ordered|\s+Rooms)/gi;
   const headers=[];let hm;
   while((hm=headerRe.exec(text))!==null)headers.push({name:hm[1].trim(),code:hm[2].trim(),start:hm.index,end:hm.index+hm[0].length});
   if(!headers.length)return[];
